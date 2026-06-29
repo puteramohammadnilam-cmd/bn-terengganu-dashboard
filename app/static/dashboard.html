@@ -888,7 +888,7 @@ tailwind.config = { theme: { extend: {
           </button>
           <button @click="go('data')" class="card hover:border-royal-800 transition text-left" style="padding:9px 11px">
             <div class="flex items-center gap-2"><span class="text-royal-800" x-html="ic('table',17)"></span><span class="label !text-royal-950 !font-bold">Jadual Data</span><span class="ml-auto muted" x-html="ic('chevronRight',15)"></span></div>
-            <div class="text-[10px] muted mt-0.5">949 PDM · tapis, susun, eksport</div>
+            <div class="text-[10px] muted mt-0.5">96 PDM · tapis, susun, eksport</div>
           </button>
           <button @click="go('muda')" class="card hover:border-royal-800 transition text-left" style="padding:9px 11px">
             <div class="flex items-center gap-2"><span class="text-royal-800" x-html="ic('users',17)"></span><span class="label !text-royal-950 !font-bold">Pengundi Muda</span><span class="ml-auto muted" x-html="ic('chevronRight',15)"></span></div>
@@ -1316,7 +1316,7 @@ tailwind.config = { theme: { extend: {
         <div class="flex justify-between items-end">
           <div>
             <h1 class="display text-3xl">Jadual Data</h1>
-            <div class="text-xs muted mt-1">949 PDM · filter, sort, export</div>
+            <div class="text-xs muted mt-1">96 PDM · filter, sort, export</div>
           </div>
           <div class="flex gap-2" x-show="me.role!=='viewer'">
             <button @click="exportFilteredCsv()" class="pill dark inline-flex items-center gap-1.5"><span x-html="ic('download',13)"></span>Export Filtered CSV</button>
@@ -1532,7 +1532,7 @@ tailwind.config = { theme: { extend: {
               <h2 class="display text-xl mt-0.5">Generate Report Lengkap (PDF)</h2>
               <p class="text-xs muted mt-1" style="max-width:620px">
                 Satu PDF penuh: <b>ringkasan keseluruhan negeri</b> (halaman hadapan) diikuti
-                <b>Profil setiap Parlimen &amp; DUN</b> (kesemua 26 kawasan) — kaum, umur, ahli UMNO,
+                <b>Profil setiap Parlimen &amp; DUN</b> (kesemua 8 kawasan Parlimen) — kaum, umur, ahli UMNO,
                 pengundi muda, keputusan PRN15/PRU15, battleground, senarai pengerusi &amp; cawangan.
                 <span class="text-royal-950">Ambil masa ~30–60 saat — sila tunggu.</span>
               </p>
@@ -1547,7 +1547,7 @@ tailwind.config = { theme: { extend: {
             </div>
           </div>
           <div class="mt-3 text-[11px] muted">
-            Laporan visual A4 · ringkasan negeri + 26 buku Profil Parlimen dalam satu fail.
+            Laporan visual A4 · ringkasan negeri + 8 buku Profil Parlimen dalam satu fail.
             <span class="text-royal-950 font-semibold">SULIT — kegunaan dalaman.</span>
           </div>
         </div>
@@ -1600,7 +1600,7 @@ tailwind.config = { theme: { extend: {
             </div>
             <div class="flex flex-col items-end gap-2">
               <div class="flex gap-2">
-                <button class="pill" @click="exportSelAll()">Pilih Semua (26)</button>
+                <button class="pill" @click="exportSelAll()">Pilih Semua (8)</button>
                 <button class="pill" @click="exportSelClear()">Kosongkan</button>
               </div>
               <label class="flex items-center gap-2 text-xs font-semibold text-royal-950 cursor-pointer select-none"
@@ -1658,7 +1658,7 @@ tailwind.config = { theme: { extend: {
             </div>
             <div class="flex flex-col items-end gap-2">
               <div class="flex gap-2">
-                <button class="pill" @click="dunSelAll()">Pilih Semua (56)</button>
+                <button class="pill" @click="dunSelAll()">Pilih Semua (32)</button>
                 <button class="pill" @click="dunSelClear()">Kosongkan</button>
               </div>
               <label class="flex items-center gap-2 text-xs font-semibold text-royal-950 cursor-pointer select-none"
@@ -2650,7 +2650,7 @@ function app(){
       return ({home:'Ringkasan Terengganu',profil:'Profil Negeri',parlimen:'Profil Parlimen',dun:'Profil DUN',pdm:'Profil PDM',muda:'Pengundi Muda',peta:'Peta Kawasan',data:'Jadual Data',eksport:'Pusat Eksport',battleground:'Battleground'})[this.page] || '';
     },
     subtitle(){
-      if(this.page==='home') return 'Snapshot Januari 2026 · 56 DUN · 949 PDM';
+      if(this.page==='home') return 'Snapshot Januari 2026 · 32 DUN · 96 PDM';
       if(this.page==='profil') return 'Rolllup keseluruhan Terengganu';
       if(this.page==='parlimen') return this.parl ? this.parliaments.find(x=>x.kod==this.parl)?.nama : 'Pilih kawasan parlimen';
       if(this.page==='dun') return this.dun ? 'DUN ' + this.dun : 'Pilih kawasan DUN';
@@ -3139,7 +3139,7 @@ function app(){
       const a = {bn:0,pn:0,ph:0,pejuang:0,warisan:0,jumlah:0};
       for(const dun of duns||[]) for(const loc of Object.values(dun.localities||{})){
         const e = loc.data && loc.data.keputusan && loc.data.keputusan[tag]; if(!e) continue;
-        for(const p of ['bn','pn','ph','pejuang','warisan']) a[p] += (e[p] && e[p].jumlah) || 0;
+        for(const p of ['bn','pn','ph','pejuang','warisan']) a[p] += (typeof e[p]==='object' ? (e[p]?.jumlah||0) : (e[p]||0));
         a.jumlah += e.jumlah || 0;
       }
       const rank = ['bn','pn','ph','pejuang','warisan'].map(p=>[p,a[p]]).sort((x,y)=>y[1]-x[1]);
