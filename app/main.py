@@ -806,7 +806,7 @@ def api_raw_csv(request: Request, user: str = Depends(require_role("operator")))
                 ]
                 out.append(",".join(s(v) for v in row))
     return PlainTextResponse("\n".join(out), media_type="text/csv",
-                             headers={"Content-Disposition": "attachment; filename=jdt_raw.csv"})
+                             headers={"Content-Disposition": "attachment; filename=trg_raw.csv"})
 
 
 from app import export_engine  # noqa: E402
@@ -957,7 +957,7 @@ def api_export_profil_bundle(request: Request, parls: str, front: bool = False, 
 
 @app.get("/api/export/ringkasan")
 def api_export_ringkasan(request: Request, user: str = Depends(require_role("operator"))) -> FileResponse:
-    """Generate the branded RINGKASAN KESELURUHAN (whole-Johor summary) book and
+    """Generate the branded RINGKASAN KESELURUHAN (whole-Terengganu summary) book and
     stream it back as a single PDF — main summary page + kaum/jantina/umur
     breakdown. Synchronous (no job queue, no snapshots)."""
     from app import state_report
@@ -1039,7 +1039,7 @@ def api_export_dun(request: Request, duns: str = "", combine: bool = False, fron
 def api_export_lengkap(request: Request, user: str = Depends(require_role("operator"))) -> FileResponse:
     """Generate the REPORT LENGKAP — one PDF: whole-state summary front matter
     (main summary + kaum/jantina/umur) followed by every parliament's Profil
-    Parlimen with its DUN detail. Synchronous; ~20-30s for all 26 kawasan."""
+    Parlimen with its DUN detail. Synchronous; ~20-30s for all 8 kawasan."""
     from app import full_report
     _enforce_parl(request, None)   # whole-state report — blocked for fenced callers
 
