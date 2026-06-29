@@ -1,0 +1,34 @@
+# Dev / test dependencies — NOT installed on Render.
+#
+# requirements.txt is the runtime install (what Render builds). This file pins
+# the test stack so a venv rebuild reproduces the known-good suite.
+# Rebuilding from requirements.txt alone silently regresses the suite to
+# skips (the Playwright E2E tests can't run) — this file is the fix.
+# pymupdf is now in requirements.txt (production needs it for PDF merge).
+#
+# Setup (after the runtime install):
+#   pip install -r requirements.txt -r requirements-dev.txt
+#   playwright install chromium        # browser binary for the Phase-5 E2E tests
+#
+# Verified known-good on Python 3.11.15: full suite = 88 passed
+# (`ADMIN_PASS=testpass .venv/bin/python -m pytest -q`). 2 of those 88 are the
+# headless-Chromium E2E tests in tests/test_phase5_e2e.py — they need the
+# `playwright install chromium` step above plus outbound access to the dashboard
+# CDNs; without a browser they fail at BrowserType.launch (86 passed locally).
+
+pytest==8.4.2
+pytest-base-url==2.1.0
+pytest-playwright==0.7.1
+playwright==1.60.0          # Python driver only; run `playwright install chromium` for the browser
+
+# Auditing aid — verifies the CVE floors above (`pip-audit`).
+pip-audit
+
+# --- pytest CVE-2025-71176 (dev-only, KEPT on 8.4.2) ----------------------------
+# pip-audit flags pytest 8.4.2 for CVE-2025-71176 (fixed in 9.0.3). We do NOT bump:
+# pytest-playwright 0.7.1 declares `pytest<9.0.0`, so `pip install pytest>=9.0.3
+# pytest-playwright==0.7.1` is ResolutionImpossible — pinning pytest 9 here would
+# break the dev-env install this file exists to make reproducible. The fix needs a
+# coordinated pytest-playwright bump (out of scope). This is acceptable: pytest is a
+# dev-test tool, lives only in this file, is never in requirements.txt, and is never
+# installed on Render — so the CVE is not in the shipped attack surface.

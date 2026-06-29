@@ -1,0 +1,65 @@
+[
+  {
+    "username": "besut",
+    "password": "pbkdf2_sha256$200000$0f01b8b3ee7ab54db06f328a16eb60f9$2fb9c31da2354299e1b9065e92661a1503d84c38ee5d61cf0cd6f7a00d7cf6b0",
+    "role": "viewer",
+    "active": true,
+    "scope": { "parl": 36 }
+  },
+  {
+    "username": "setiu",
+    "password": "pbkdf2_sha256$200000$3300d0a0bcdef2010dc364a31482a945$0103d4b3db56eac23a80a2d69acc60214ce2ec7157aa46c17881083c74a09216",
+    "role": "viewer",
+    "active": true,
+    "scope": { "parl": 37 }
+  },
+  {
+    "username": "kuala_nerus",
+    "password": "pbkdf2_sha256$200000$e4b59133971c7cba5bf8a7894504b45f$bbb25b03495ebf197adb532ea906fe85c84a4cd800e103200d84f404bef00c7d",
+    "role": "viewer",
+    "active": true,
+    "scope": { "parl": 38 }
+  },
+  {
+    "username": "kuala_terengganu",
+    "password": "pbkdf2_sha256$200000$099d9d7b95c5cab5237e3ba75ae47be8$c48ca66e0cc4955b9b9c57baa506f99fb1cc6aa331108e22500419cf12736ff1",
+    "role": "viewer",
+    "active": true,
+    "scope": { "parl": 39 }
+  },
+  {
+    "username": "marang",
+    "password": "pbkdf2_sha256$200000$3d6bff00208f4ec6d374c6f3a832d2a9$18fee13ae8d86a2718e27de1c64897d391ae288d8c36660ff5d25620df3467da",
+    "role": "viewer",
+    "active": true,
+    "scope": { "parl": 40 }
+  },
+  {
+    "username": "hulu_terengganu",
+    "password": "pbkdf2_sha256$200000$0279e4e93587ac153c1fef5457e6c7aa$1ef908bd0566c1ce7cbd35baf06bde18bbac398b86853ed79654a353680d4c04",
+    "role": "viewer",
+    "active": true,
+    "scope": { "parl": 41 }
+  },
+  {
+    "username": "dungun",
+    "password": "pbkdf2_sha256$200000$2bb6d9180c00a4d7fd7033e768ac2bf6$86bc57c846d2504ed3b7e1645600f88e01db79cc78432c9aff47be0284f776b4",
+    "role": "viewer",
+    "active": true,
+    "scope": { "parl": 42 }
+  },
+  {
+    "username": "kemaman",
+    "password": "pbkdf2_sha256$200000$81dd7054608c163e6ff7f7f0e6d45b20$b47e94fbab48d164554eba3d1ae81bb2c8960bd608633062e12692f4e97e9c48",
+    "role": "viewer",
+    "active": true,
+    "scope": { "parl": 43 }
+  },
+  {
+    "username": "operator",
+    "password": "pbkdf2_sha256$200000$7fbf20af8fc751290297541b203d455b$7118a394a1451fffeb7d2b1a2689faa75f81f6910c9576735a1305754ff3bc6d",
+    "role": "operator",
+    "active": true,
+    "scope": "state"
+  }
+]

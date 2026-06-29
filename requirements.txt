@@ -1,0 +1,40 @@
+# Production dependencies — PINNED for deterministic Render builds.
+#
+# Why pinned (not >= floors): on 2026-06-11 a transient pypi outage on the
+# httpcore index made pip backtrack across every httpx version and fail the
+# build with ResolutionImpossible (same requirements that built fine an hour
+# earlier). Exact pins stop the backtracking and make every build install the
+# same set we tested — 88 tests green on Python 3.11. The trailing comments keep
+# the security minimums: bump deliberately and re-run pip-audit, don't let them
+# float. (Render runs pip 24 / Python 3.11.9. The dev/test stack — pytest,
+# playwright — lives in requirements-dev.txt, never here; Render must not
+# install it. pymupdf moved here: build_dun_with_front + build_parlimen need it.)
+
+pandas==3.0.3
+openpyxl==3.1.5
+xlrd==2.0.2
+fastapi==0.136.3             # supports starlette 1.x
+starlette==1.2.1             # >=1.0.1 fixes PYSEC-2026-161 (fastapi alone only floors starlette 0.46.0)
+uvicorn[standard]==0.49.0
+itsdangerous==2.2.0
+python-multipart==0.0.32     # >=0.0.27 fixes GHSA-wp53-j4wj-2cfg / mj87-hwqh-73pj / pp6c-gr5w-3c5g (login-form parser, unauth surface)
+filelock==3.29.3             # >=3.20.3 (2 advisories)
+reportlab==4.5.1
+python-pptx==1.0.2
+Pillow==12.2.0               # >=12.2.0 (6 advisories)
+pymupdf==1.26.7              # >=1.26.7 fixes CVE-2026-3029; used by build_dun_with_front + build_parlimen (PDF merge)
+
+# httpx + its transitive stack pinned together: this is the subtree whose
+# unbounded resolution failed against the flaky pypi httpcore index. Locking it
+# ends the version backtracking that produced ResolutionImpossible.
+psycopg2-binary==2.9.10        # Supabase / Postgres login log persistence
+
+httpx==0.28.1
+httpcore==1.0.9
+h11==0.16.0
+anyio==4.13.0
+
+# playwright is intentionally NOT listed here. The native (Starter) plan skips
+# dashboard snapshots, and export_engine.py guards the import — so installing it
+# only dragged in a needless Node.js install and slowed builds. The Docker
+# snapshot build gets playwright from its Playwright base image (see Dockerfile).

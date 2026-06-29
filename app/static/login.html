@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Log Masuk · Bilik Gerakan BN Johor</title>
+  <style>
+    :root{
+      --royal:#001A4D; --royal-mid:#003A87; --gold:#FFC72C; --cream:#FBF7EC;
+      --ink:#1A1F2E; --muted:#5A6075; --crimson:#C8102E;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      min-height:100vh;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 70% -10%, rgba(255,199,44,.10), transparent 60%),
+        linear-gradient(160deg,#001026 0%,#001A4D 55%,#002a6b 100%);
+      display:grid;place-items:center;padding:24px;
+    }
+    .card{
+      width:100%;max-width:380px;background:var(--cream);border-radius:16px;
+      box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,199,44,.18);
+      overflow:hidden;
+    }
+    .top{height:6px;background:linear-gradient(90deg,var(--royal),var(--gold))}
+    .body{padding:30px 30px 26px}
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+    .badge{
+      width:46px;height:46px;border-radius:10px;background:var(--gold);
+      color:var(--royal);display:grid;place-items:center;font-weight:800;
+      font-size:18px;letter-spacing:.02em;font-family:'JetBrains Mono',monospace;
+      box-shadow:0 4px 14px rgba(255,199,44,.4);
+    }
+    .brand h1{font-size:15px;font-weight:800;letter-spacing:.04em;color:var(--royal)}
+    .brand p{font-size:11px;color:var(--muted);margin-top:2px;font-family:'JetBrains Mono',monospace}
+    .live{display:inline-block;width:6px;height:6px;border-radius:50%;background:#16803c;margin-right:5px}
+    label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;
+      text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+    input{
+      width:100%;padding:11px 13px;border:1px solid rgba(0,26,77,.18);border-radius:9px;
+      font-size:14px;font-family:inherit;color:var(--ink);background:#fff;outline:none;
+      transition:border-color .15s,box-shadow .15s;
+    }
+    input:focus{border-color:var(--royal-mid);box-shadow:0 0 0 3px rgba(0,58,135,.14)}
+    button{
+      width:100%;margin-top:22px;padding:12px;border:0;border-radius:9px;cursor:pointer;
+      background:var(--royal);color:#fff;font-size:14px;font-weight:700;letter-spacing:.03em;
+      transition:background .15s,transform .05s;
+    }
+    button:hover{background:var(--royal-mid)}
+    button:active{transform:translateY(1px)}
+    .err{
+      margin-top:16px;padding:9px 12px;border-radius:8px;font-size:12px;font-weight:600;
+      background:rgba(200,16,46,.08);color:var(--crimson);border:1px solid rgba(200,16,46,.2);
+      display:none;
+    }
+    .err.show{display:block}
+    .foot{margin-top:20px;text-align:center;font-size:10px;color:var(--muted);
+      font-family:'JetBrains Mono',monospace;letter-spacing:.04em}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top"></div>
+    <div class="body">
+      <div class="brand">
+        <div class="badge">BN</div>
+        <div>
+          <h1>BILIK GERAKAN</h1>
+          <p><span class="live"></span>BN JOHOR · PUSAT KOMANDO</p>
+        </div>
+      </div>
+
+      <div id="err" class="err"></div>
+
+      <form method="POST" action="/login" autocomplete="off">
+        <label for="u">Nama Pengguna</label>
+        <input id="u" name="username" type="text" required autofocus autocomplete="username" />
+        <label for="p">Kata Laluan</label>
+        <input id="p" name="password" type="password" required autocomplete="current-password" />
+        <button type="submit">Log Masuk</button>
+      </form>
+
+      <div class="foot">SULIT · Kegunaan Dalaman Sahaja</div>
+    </div>
+  </main>
+
+  <script>
+    // No external dependencies — login works even if CDNs are down.
+    const e = new URLSearchParams(location.search).get('e');
+    if (e) {
+      const box = document.getElementById('err');
+      box.textContent = e === 'rate'
+        ? 'Terlalu banyak cubaan. Cuba semula sebentar lagi.'
+        : 'Nama pengguna atau kata laluan salah.';
+      box.classList.add('show');
+    }
+  </script>
+</body>
+</html>
