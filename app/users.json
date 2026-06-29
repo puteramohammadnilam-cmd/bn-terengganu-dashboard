@@ -1,5 +1,12 @@
 [
   {
+    "username": "admin",
+    "password": "pbkdf2_sha256$200000$6c9f7bf9c7e2cebe6c23839b1594df6a$1c71171ffdf815c3e1f4193f87a640ac1096a7c113a2dcaa4fbd96d83cff4bee",
+    "role": "super_admin",
+    "active": true,
+    "scope": "state"
+  },
+  {
     "username": "besut",
     "password": "pbkdf2_sha256$200000$0f01b8b3ee7ab54db06f328a16eb60f9$2fb9c31da2354299e1b9065e92661a1503d84c38ee5d61cf0cd6f7a00d7cf6b0",
     "role": "viewer",
